@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蛋白補一補 | Protein Boost — 菜菜樂園 Veggie Planet</title>
+  <link rel="icon" type="image/png" href="./images/logo.png" />
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-main: #2e7d32;
+      --green-mid: #43a047;
+      --green-light: #a5d6a7;
+      --green-bg: #eef8ee;
+      --yellow-dark: #f57f17;
+      --yellow-main: #fbc02d;
+      --yellow-bright: #fdd835;
+      --yellow-soft: #fff9c4;
+      --cream-bg: #fcfdf7;
+      --white: #ffffff;
+      --text-main: #263238;
+      --text-sub: #546e7a;
+      --shadow-card: 0 10px 25px rgba(46, 125, 50, 0.10);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 10%, #fffde7 0%, #f1f8e9 48%, #e8f5e9 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar (Logo always in top-left corner across all pages) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--yellow-main);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .brand:hover {
+      transform: scale(1.02);
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+      color: var(--white);
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 0 #144418;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f1f8e9;
+      color: var(--text-sub);
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .step-pill.active {
+      background: var(--yellow-soft);
+      color: var(--green-dark);
+      border-color: var(--yellow-main);
+      transform: scale(1.04);
+    }
+
+    .step-pill.done {
+      background: var(--green-bg);
+      color: var(--green-main);
+    }
+
+    .lang-btn {
+      background: var(--yellow-bright);
+      color: var(--green-dark);
+      border: 2px solid var(--green-main);
+      border-bottom-width: 4px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Game Buttons */
+    .btn-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+      color: var(--white);
+      padding: 14px 32px;
+      font-size: 1.15rem;
+      box-shadow: 0 5px 0 #1b5e20, 0 10px 20px rgba(46, 125, 50, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1b5e20;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #ffee58 0%, #fbc02d 100%);
+      color: var(--green-dark);
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: 2px solid #f57f17;
+      box-shadow: 0 4px 0 #e65100;
+    }
+
+    .btn-yellow:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #e65100;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      border: 2px solid var(--green-mid);
+      box-shadow: 0 3px 0 var(--green-light);
+    }
+
+    /* ==================== PAGE 1: HERO & BMI ==================== */
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--yellow-main);
+      box-shadow: var(--shadow-card);
+      padding: 28px 24px;
+      max-width: 780px;
+      margin: 10px auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      background: var(--yellow-soft);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      left: -50px;
+      width: 150px;
+      height: 150px;
+      background: var(--green-bg);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border: 2px solid var(--green-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--green-dark);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-sub);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-mascot-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 6px auto 14px;
+    }
+
+    .hero-mascot {
+      width: min(300px, 74vw);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      animation: floatMascot 3s ease-in-out infinite;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.12));
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .speech-bubble {
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--yellow-dark);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 18px;
+      display: inline-block;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 rgba(245, 127, 23, 0.25);
+    }
+
+    /* Expandable BMI & Protein Drawer */
+    .bmi-drawer {
+      background: var(--green-bg);
+      border: 3px dashed var(--green-mid);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 14px auto 20px;
+      max-width: 580px;
+      transition: all 0.3s ease;
+    }
+
+    .bmi-panel {
+      display: none;
+      margin-top: 16px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 2px solid var(--green-light);
+      text-align: left;
+    }
+
+    .bmi-panel.open {
+      display: block;
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .input-box label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: 2.5px solid var(--green-light);
+      border-radius: 12px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box input:focus {
+      border-color: var(--green-main);
+      background: #f9fbe7;
+    }
+
+    .quick-weights {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .quick-weights span {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .chip-btn {
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--yellow-main);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--yellow-bright);
+    }
+
+    .calc-result-box {
+      background: linear-gradient(135deg, #fffde7 0%, #e8f5e9 100%);
+      border: 2px solid var(--yellow-main);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .result-metric {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1.5px solid #dce7dc;
+    }
+
+    .result-metric .label {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .result-metric .val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin: 2px 0;
+    }
+
+    .result-metric .sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--yellow-dark);
+    }
+
+    .formula-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* ==================== PAGE 2: 6 MNEMONIC ICONS & 1-MIN MY PLATE GAME ==================== */
+    .mnemonic-showcase {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--yellow-main);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mnemonic-showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mnemonic-showcase-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mnemonic-cards-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .mnemonic-rule-card {
+      background: var(--cream-bg);
+      border: 2px solid #dce7dc;
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .mnemonic-rule-card.active-rule {
+      background: var(--green-bg);
+      border-color: var(--green-mid);
+      box-shadow: 0 3px 8px rgba(46, 125, 50, 0.14);
+    }
+
+    .mnemonic-rule-card img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .mnemonic-rule-text {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.25;
+    }
+
+    .mnemonic-rule-hint {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.28fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 3px solid #dcedc8;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+ /* Visual My Plate */
+    .plate-visual {
+      width: 100%;
+      margin: 8px auto 14px;
+      background: #fcfdf7;
+      border: 2px solid #dce7dc;
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, minmax(96px, auto));
+      gap: 10px;
+      position: relative;
+    }
+
+    .plate-zone {
+      background: #f9fbe7;
+      border: 1.5px dashed #aed581;
+      border-radius: 14px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .plate-zone.zone-protein {
+      background: #fffde7;
+      border-color: var(--yellow-main);
+    }
+
+    .plate-zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      pointer-events: none;
+    }
+
+    .plate-zone-header img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .plate-zone-label {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--green-main);
+      opacity: 0.9;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .plate-zone-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .plate-food-chip {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      cursor: pointer;
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.15s;
+    }
+
+    .plate-food-chip:hover {
+      transform: scale(1.2) rotate(-6deg);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Timer Pill matching wireframe 01:00 */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: var(--yellow-bright);
+      color: var(--green-dark);
+      border: 3px solid var(--green-dark);
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    .timer-pill.urgent {
+      background: #ffebee;
+      color: #c62828;
+      border-color: #c62828;
+      animation: pulseUrgent 0.8s infinite;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Center Food Cards Sections */
+    .food-sections {
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .food-group-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      background: var(--green-bg);
+      border-left: 4px solid var(--green-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin: 12px 0 8px;
+    }
+
+    .food-group-title:first-child {
+      margin-top: 2px;
+    }
+
+    .food-group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+/* Center Food Cards Grid */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-height: 510px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .food-card {
+      background: var(--cream-bg);
+      border: 2.5px solid #dce7dc;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .food-card:hover {
+      border-color: var(--yellow-main);
+      background: #fffde7;
+      transform: translateY(-2px);
+    }
+
+    .food-card:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .food-card.plant-badge::after {
+      content: "🌱";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 0.72rem;
+    }
+
+    .food-card img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .food-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .food-stats {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--green-main);
+      margin-top: 3px;
+    }
+
+    .food-kcal {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+    }
+
+    /* Right Nutrition Panel ("你的營養") */
+    .progress-group {
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: #e8f5e9;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #c8e6c9;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--yellow-main), var(--green-mid));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.plant {
+      background: linear-gradient(90deg, #8bc34a, #2e7d32);
+    }
+
+    .mnemonic-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mnemonic-item {
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #f5f7f5;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 1.5px solid transparent;
+    }
+
+    .mnemonic-item-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mnemonic-item-left img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .mnemonic-item.matched {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border-color: var(--green-light);
+    }
+
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .sel-tag {
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-main);
+      color: var(--green-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ==================== PAGE 3: CONGRATULATIONS & ANALYSIS ==================== */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .article-card {
+      background: var(--cream-bg);
+      border: 2.5px solid #dcedc8;
+      border-left: 6px solid var(--green-mid);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .article-card:hover {
+      background: #fffde7;
+      border-color: var(--yellow-main);
+      transform: translateX(4px);
+    }
+
+    .article-meta {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--green-main);
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .article-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .congrats-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%);
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 3px solid var(--yellow-main);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(251, 192, 45, 0.16);
+    }
+
+    .congrats-mascot {
+      width: 112px;
+      height: auto;
+      flex-shrink: 0;
+      animation: floatMascot 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+    }
+
+    .portion-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .portion-box {
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow-main);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .portion-box img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      margin-bottom: 4px;
+    }
+
+    .portion-box .num {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    .portion-box .desc {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .advice-box {
+      background: var(--green-bg);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 2px solid var(--green-light);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Article Reader Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 94, 32, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border: 4px solid var(--yellow-main);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .mnemonic-cards-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-pills {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .mnemonic-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+      .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .portion-boxes {
+        grid-template-columns: 1fr;
+      }
+      .congrats-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+/* 文獻彈窗內的 PDF 開啟按鈕 */
+.pdf-link-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 16px;
+    background-color: #3D6B4C;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.pdf-link-btn:hover {
+    background-color: #2B5037;
+}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Logo in top-left corner across all pages) -->
+  <header class="topbar">
+    <div class="brand" onclick="goToPage(1)">
+      <img src="./images/logo.png" alt="菜菜樂園 Veggie Planet Logo" class="brand-logo" />
+      <div class="brand-text-wrap">
+        <span class="brand-badge" data-i18n="brandTitle">蛋白補一補</span>
+        <span class="brand-sub" data-i18n="brandSub">菜菜樂園 Veggie Planet</span>
+      </div>
+    </div>
+
+    <div class="step-pills">
+      <div class="step-pill active" id="pill-1" data-i18n="step1">1. 測測 BMI & 蛋白質</div>
+      <div class="step-pill" id="pill-2" data-i18n="step2">2. 一分鐘我的餐盤</div>
+      <div class="step-pill" id="pill-3" data-i18n="step3">3. 恭喜過關 & 解析</div>
+    </div>
+
+    <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN / 中文</button>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PAGE 1: HERO (TOMMY & SOYBEAN) + BMI ==================== -->
+    <section class="page active" id="page-1">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div class="hero-tag" data-i18n="heroTag">🌱 互動式植物蛋白營養小遊戲</div>
+          <h1 class="hero-title" data-i18n="heroTitle">蛋白補一補 · 每天吃對好蛋白！</h1>
+          <p class="hero-subtitle" data-i18n="heroDesc">跟著淘米 Tommy 與小豆弟一起算算每日蛋白質目標，挑戰 1 分鐘配出滿分餐盤！</p>
+
+          <!-- Page 1 Hero Mascot: Tommy & Little Bean -->
+          <div class="hero-mascot-wrap">
+            <img src="./images/hero-tommy-bean.png" alt="淘米與小豆弟 Tommy and Soybean" class="hero-mascot" />
+          </div>
+
+          <div>
+            <div class="speech-bubble" id="heroSpeech" data-i18n="heroSpeech">
+              嗨！我是淘米和小豆弟，先點下面測測你需要多少蛋白質吧！💪
+            </div>
+          </div>
+
+          <!-- Expandable BMI & Weight Drawer -->
+          <div class="bmi-drawer">
+            <button class="btn-game btn-yellow" id="toggleBmiBtn" onclick="toggleBmiPanel()">
+              <span>📏</span>
+              <span data-i18n="openBmiBtn">點我展開：計算 BMI ＆ 每日蛋白質需求</span>
+            </button>
+
+            <div class="bmi-panel open" id="bmiPanel">
+              <div class="input-grid">
+                <div class="input-box">
+                  <label for="heightInput" data-i18n="heightLabel">你的身高 (cm)</label>
+                  <input type="number" id="heightInput" value="165" min="100" max="230" oninput="recalcMetrics()" />
+                </div>
+                <div class="input-box">
+                  <label for="weightInput" data-i18n="weightLabel">你的體重 (kg)</label>
+                  <input type="number" id="weightInput" value="55" min="25" max="200" oninput="recalcMetrics()" />
+                </div>
+              </div>
+
+              <div class="quick-weights">
+                <span data-i18n="quickPick">快速代入體重：</span>
+                <button class="chip-btn" onclick="setQuickWeight(45)">45 kg</button>
+                <button class="chip-btn" onclick="setQuickWeight(50)">50 kg</button>
+                <button class="chip-btn" onclick="setQuickWeight(55)">55 kg</button>
+                <button class="chip-btn" onclick="setQuickWeight(60)">60 kg</button>
+                <button class="chip-btn" onclick="setQuickWeight(65)">65 kg</button>
+                <button class="chip-btn" onclick="setQuickWeight(70)">70 kg</button>
+              </div>
+
+              <div class="calc-result-box">
+                <div class="result-metric">
+                  <div class="label" data-i18n="bmiResultLabel">你的 BMI 指數</div>
+                  <div class="val" id="bmiValue">20.2</div>
+                  <div class="sub" id="bmiStatus">健康體位 (正常)</div>
+                </div>
+                <div class="result-metric">
+                  <div class="label" data-i18n="proteinNeedLabel">你需要多少蛋白質 (體重 × 1)</div>
+                  <div class="val" id="proteinTargetText">55 g / 天</div>
+                  <div class="sub" data-i18n="proteinSub">每公斤體重 × 1g 蛋白質</div>
+                </div>
+              </div>
+
+              <p class="formula-note" data-i18n="formulaNote">
+                💡 小知識：一般健康成人每日建議蛋白質為「體重(kg) × 1g」；若為全素飲食或有運動習慣，建議可提升至 1.1～1.2 倍喔！
+              </p>
+            </div>
+          </div>
+
+          <button class="btn-game btn-primary" onclick="startGame()">
+            <span data-i18n="startGameBtn">遊戲開始！挑戰我的餐盤</span>
+            <span>🚀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: 6 MNEMONICS + 1-MINUTE MY PLATE GAME ==================== -->
+    <section class="page" id="page-2">
+
+      <!-- 6 Mnemonics Visual Guide Bar with User's 6 Hand-Drawn Icons -->
+      <div class="mnemonic-showcase">
+        <div class="mnemonic-showcase-top">
+          <div class="mnemonic-showcase-title">
+            <span>🥗</span>
+            <span data-i18n="mnemonicSectionTitle">我的餐盤六大口訣（跟著手勢與代表圖一起配餐！）</span>
+          </div>
+          <div style="font-weight:900; color:var(--green-dark); font-size:0.95rem;">
+            <span data-i18n="targetBadge">今日目標：</span>
+            <span id="gameTargetLabel" style="background:var(--yellow-soft); padding:4px 12px; border-radius:999px; border:1.5px solid var(--yellow-main);">55g 蛋白質</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-cards-row">
+          <div class="mnemonic-rule-card" id="card-rule-dairy">
+            <img src="./images/rule-1-milk.png" alt="每天早晚一杯奶" />
+            <div class="mnemonic-rule-text" data-i18n="r1Title">每天早晚一杯奶</div>
+            <div class="mnemonic-rule-hint" data-i18n="r1Hint">無糖豆漿／鮮奶 1 杯</div>
+          </div>
+          <div class="mnemonic-rule-card" id="card-rule-fruit">
+            <img src="./images/rule-2-fruit.png" alt="每餐水果拳頭大" />
+            <div class="mnemonic-rule-text" data-i18n="r2Title">每餐水果拳頭大</div>
+            <div class="mnemonic-rule-hint" data-i18n="r2Hint">水果約 1 個拳頭大</div>
+          </div>
+          <div class="mnemonic-rule-card" id="card-rule-veggie">
+            <img src="./images/rule-3-veggie.png" alt="菜比水果多一點" />
+            <div class="mnemonic-rule-text" data-i18n="r3Title">菜比水果多一點</div>
+            <div class="mnemonic-rule-hint" data-i18n="r3Hint">當季蔬菜多吃一點</div>
+          </div>
+          <div class="mnemonic-rule-card" id="card-rule-grain">
+            <img src="./images/rule-4-grain.png" alt="飯跟蔬菜一樣多" />
+            <div class="mnemonic-rule-text" data-i18n="r4Title">飯跟蔬菜一樣多</div>
+            <div class="mnemonic-rule-hint" data-i18n="r4Hint">全穀雜糧／澱粉豆 1 拳</div>
+          </div>
+          <div class="mnemonic-rule-card" id="card-rule-protein">
+            <img src="./images/rule-5-protein.png" alt="豆魚蛋肉一掌心" />
+            <div class="mnemonic-rule-text" data-i18n="r5Title">豆魚蛋肉一掌心</div>
+            <div class="mnemonic-rule-hint" data-i18n="r5Hint">豆類優先約 1 個掌心</div>
+          </div>
+          <div class="mnemonic-rule-card" id="card-rule-extra">
+            <img src="./images/rule-6-nuts.png" alt="堅果種子一茶匙" />
+            <div class="mnemonic-rule-text" data-i18n="r6Title">堅果種子一茶匙</div>
+            <div class="mnemonic-rule-hint" data-i18n="r6Hint">每餐堅果 1 茶匙＋喝水</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <!-- Left Column: Visual My Plate + 01:00 Timer -->
+        <div class="panel-card" style="text-align:center;">
+          <div class="panel-title">
+            <span data-i18n="plateTitle">🍽️ 我的餐盤 (點擊食物移除)</span>
+          </div>
+
+          <div class="plate-visual" id="visualPlate">
+            <div class="plate-zone" data-zone="dairy">
+              <div class="plate-zone-header">
+                <img src="./images/rule-1-milk.png" alt="奶/豆奶" />
+                <div class="plate-zone-label" data-i18n="zoneDairy">早晚一杯奶/豆奶</div>
+              </div>
+              <div class="plate-zone-items" id="zone-dairy"></div>
+            </div>
+            <div class="plate-zone" data-zone="fruit">
+              <div class="plate-zone-header">
+                <img src="./images/rule-2-fruit.png" alt="水果" />
+                <div class="plate-zone-label" data-i18n="zoneFruit">水果拳頭大</div>
+              </div>
+              <div class="plate-zone-items" id="zone-fruit"></div>
+            </div>
+            <div class="plate-zone" data-zone="veggie">
+              <div class="plate-zone-header">
+                <img src="./images/rule-3-veggie.png" alt="蔬菜" />
+                <div class="plate-zone-label" data-i18n="zoneVeggie">菜比水果多一點</div>
+              </div>
+              <div class="plate-zone-items" id="zone-veggie"></div>
+            </div>
+            <div class="plate-zone zone-protein" data-zone="protein">
+              <div class="plate-zone-header">
+                <img src="./images/rule-5-protein.png" alt="豆魚蛋肉" />
+                <div class="plate-zone-label" data-i18n="zoneProtein">豆魚蛋肉一掌心</div>
+              </div>
+              <div class="plate-zone-items" id="zone-protein"></div>
+            </div>
+            <div class="plate-zone" data-zone="grain">
+              <div class="plate-zone-header">
+                <img src="./images/rule-4-grain.png" alt="全穀雜糧" />
+                <div class="plate-zone-label" data-i18n="zoneGrain">飯跟蔬菜一樣多</div>
+              </div>
+              <div class="plate-zone-items" id="zone-grain"></div>
+            </div>
+            <div class="plate-zone" data-zone="extra">
+              <div class="plate-zone-header">
+                <img src="./images/rule-6-nuts.png" alt="堅果種子" />
+                <div class="plate-zone-label" data-i18n="zoneExtra">堅果一茶匙＆水</div>
+              </div>
+              <div class="plate-zone-items" id="zone-extra"></div>
+            </div>
+          </div>
+
+          <!-- 01:00 Timer & Action Buttons -->
+          <div class="timer-row">
+            <div class="timer-pill" id="timerDisplay">01:00</div>
+            <button class="btn-game btn-primary" style="padding:10px 20px; font-size:0.95rem;" onclick="finishGame()" data-i18n="finishEarlyBtn">
+              配好了！看解析 ✓
+            </button>
+            <button class="btn-game btn-outline" style="padding:8px 14px; font-size:0.85rem;" onclick="resetPlate()" data-i18n="clearBtn">
+              清空
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Column: Hand-Drawn Food Cards (All 33 Cropped Icons) -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="foodPickerTitle">🎨 點選食材放入餐盤 (33種)</span>
+            <span style="font-size:0.78rem; color:var(--green-main);" data-i18n="plantMarkHint">🌱 = 植物性食材</span>
+          </div>
+
+          <div class="food-grid" id="foodGrid"></div>
+        </div>
+        <!-- Right Column: "你的營養" Live Dashboard with 6 Mnemonic Icons -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="yourNutritionTitle">📊 你的營養即時分析</span>
+          </div>
+
+          <div class="progress-group">
+            <div class="progress-label">
+              <span data-i18n="proteinProgLabel">蛋白質達成率</span>
+              <span id="proteinProgText">0g / 55g</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="proteinBar"></div>
+            </div>
+          </div>
+
+          <div class="progress-group">
+            <div class="progress-label">
+              <span data-i18n="plantRatioLabel">🌱 植物性蛋白佔比</span>
+              <span id="plantRatioText">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill plant" id="plantBar"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; background:var(--yellow-soft); padding:8px 12px; border-radius:12px; margin-bottom:10px;">
+            <span data-i18n="totalKcalLabel">總熱量參考：</span>
+            <span id="totalKcalText">0 kcal</span>
+          </div>
+
+          <div style="font-size:0.82rem; font-weight:900; color:var(--green-dark);" data-i18n="checklistTitle">
+            六大口訣達成進度：
+          </div>
+          <ul class="mnemonic-list" id="mnemonicChecklist">
+            <li class="mnemonic-item" id="chk-dairy">
+              <span class="mnemonic-item-left"><img src="./images/rule-1-milk.png" alt="奶" /><span data-i18n="m1">1. 每天早晚一杯奶</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+            <li class="mnemonic-item" id="chk-fruit">
+              <span class="mnemonic-item-left"><img src="./images/rule-2-fruit.png" alt="水果" /><span data-i18n="m2">2. 每餐水果拳頭大</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+            <li class="mnemonic-item" id="chk-veggie">
+              <span class="mnemonic-item-left"><img src="./images/rule-3-veggie.png" alt="蔬菜" /><span data-i18n="m3">3. 菜比水果多一點</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+            <li class="mnemonic-item" id="chk-grain">
+              <span class="mnemonic-item-left"><img src="./images/rule-4-grain.png" alt="全穀" /><span data-i18n="m4">4. 飯跟蔬菜一樣多</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+            <li class="mnemonic-item" id="chk-protein">
+              <span class="mnemonic-item-left"><img src="./images/rule-5-protein.png" alt="蛋白" /><span data-i18n="m5">5. 豆魚蛋肉一掌心</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+            <li class="mnemonic-item" id="chk-extra">
+              <span class="mnemonic-item-left"><img src="./images/rule-6-nuts.png" alt="堅果" /><span data-i18n="m6">6. 堅果種子一茶匙</span></span>
+              <span class="chk-status">⬜</span>
+            </li>
+          </ul>
+
+          <div class="selected-tags" id="selectedTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CONGRATULATIONS (WELL DONE TOMMY) & LITERATURE ==================== -->
+    <section class="page" id="page-3">
+      <div class="result-grid">
+        <!-- Left Column: Literature & Articles (文獻與文章閱讀) -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="litTitle">📚 營養文獻與科普文章閱讀</span>
+            <span style="font-size:0.75rem; color:var(--text-sub);" data-i18n="litSub">點擊卡片閱讀重點</span>
+          </div>
+          <div id="articlesContainer"></div>
+        </div>
+
+        <!-- Right Column: Congratulations Banner (Well Done Tommy) + Portion Explanation -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span data-i18n="analysisTitle">🎉 恭喜完成挑戰！專屬份量解析</span>
+          </div>
+
+          <!-- User's Hand-Drawn Well Done Tommy Image -->
+          <div class="congrats-banner">
+            <img src="./images/well-done-tommy.png" alt="恭喜過關 Well Done Tommy" class="congrats-mascot" />
+            <div>
+              <div style="font-weight:900; color:var(--green-dark); font-size:1.12rem; line-height:1.35;" id="resultHeadline">
+                🎉 恭喜完成挑戰！你成功攝取了 0g 蛋白質！
+              </div>
+              <div style="font-size:0.86rem; color:var(--text-sub); margin-top:5px; line-height:1.45;" id="resultSubline">
+                淘米給你一個大大的讚！根據你的體重目標，每天只要掌握「掌心與杯數」就能輕鬆吃夠！
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:0.9rem; font-weight:900; color:var(--green-dark);" data-i18n="portionConvertTitle">
+            🖐️ 換算成日常好懂的「植物蛋白份量」：
+          </div>
+          <div class="portion-boxes" id="portionBoxes"></div>
+
+          <div class="advice-box" id="personalizedAdvice"></div>
+
+          <!-- Bottom-right Buttons: 再玩一次 / 回首頁 -->
+          <div class="bottom-actions">
+            <button class="btn-game btn-yellow" onclick="replayGame()" data-i18n="playAgainBtn">🔄 再玩一次</button>
+            <button class="btn-game btn-primary" onclick="goToPage(1)" data-i18n="backHomeBtn">🏠 回首頁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+	<!-- Literature Reader Modal -->
+<div class="modal-backdrop" id="articleModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="hero-tag" id="modalTag" style="margin:0;">科普文獻</span>
+            <button onclick="closeModal()" style="border:none; background:#f1f8e9; width:32px; height:32px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
+        </div>
+        <h2 id="modalTitle" style="color:var(--green-dark); font-size:1.25rem; margin-bottom:10px;"></h2>
+        <p id="modalBody" style="line-height:1.75; color:var(--text-main); font-size:0.95rem; margin-bottom:14px;"></p>
+        <div id="modalRef" style="font-size:0.8rem; color:var(--text-sub); background:#f9fbe7; padding:10px; border-radius:10px;"></div>
+        <a id="modalPdfBtn" href="#" target="_blank" rel="noopener noreferrer" class="pdf-link-btn">
+            📄 開啟原始研究文獻 (PDF / 全文) ↗
+        </a>
+    </div>
+</div>
+  </div>
+
+ <script>
+    /* =====================================================================
+1. 文獻與新聞資料區（日後在 GitHub 上直接修改這裡就能新增文章！）
+       ===================================================================== */
+const ARTICLES_DATA = [
+    {
+        id: 1,
+        tagZh: "體重管理",
+        tagEn: "Weight Management",
+        titleZh: "1. 植物蛋白與體重管理：不吃肉也能補能量、穩體重",
+        titleEn: "1. Plant Protein & Weight Management: Energy Without Meat",
+        excerptZh: "用豆類替代紅肉與精緻澱粉，減少飽和脂肪攝取，幫助長期維持理想體重。",
+        excerptEn: "Replacing red meat and refined carbs with legumes reduces saturated fat and supports long-term weight control.",
+        bodyZh: "許多人習慣靠吃紅肉或雞肉補充蛋白質、鍛鍊肌肉，但其實豆類同樣能提供優質蛋白質與身體所需的能量。研究顯示，多用豆類等植物蛋白替代紅肉與精緻澱粉，不僅能滿足日常營養需求，還能減少多餘的飽和脂肪攝取，幫助長期維持理想體重。",
+        bodyEn: "Many people rely on red meat or poultry for protein, yet legumes provide high-quality protein and sustained energy. Research from three prospective cohorts shows that replacing red meat and refined carbohydrates with plant proteins like beans helps reduce saturated fat intake and maintain a healthy weight over time.",
+        ref: "參考文獻：Smith, J. D., Hou, T., Ludwig, D. S., Rimm, E. B., Willett, W., Hu, F. B., & Mozaffarian, D. (2015). Changes in intake of protein foods, carbohydrate amount and quality, and long-term weight change: results from 3 prospective cohorts. The American Journal of Clinical Nutrition, 101(6), 1216–1224.",
+        pdfUrl: "https://doi.org/10.3945/ajcn.114.100867"
+    },
+    {
+        id: 2,
+        tagZh: "超強飽足感",
+        tagEn: "High Satiety",
+        titleZh: "2. 超強飽足感：高纖維比肉類更抗餓，下一餐少吃 12% 熱量",
+        titleEn: "2. Superior Satiety: High Fiber Keeps You Full Longer (-12% Calories)",
+        excerptZh: "黑豆、黃豆富含天然膳食纖維，延緩消化速度，下一餐自然減少 12% 多餘熱量。",
+        excerptEn: "Rich in natural dietary fiber, black beans and soybeans slow digestion and reduce subsequent calorie intake by 12%.",
+        bodyZh: "黑豆、黃豆等豆類不僅能量充足，帶來的飽足感甚至勝過同等熱量的肉類。關鍵在於豆類富含天然膳食纖維，能延緩消化速度、讓人更耐餓，下一餐自然不會因為嘴饞而暴飲暴食，輕鬆減少 12% 多餘熱量。",
+        bodyEn: "Legumes such as black beans and soybeans provide greater satiety than calorie-matched meat meals. Their rich natural dietary fiber slows digestion and prolongs fullness, naturally reducing energy intake at the next meal by 12% without feeling deprived.",
+        ref: "參考文獻：Kristensen, M. D., Bendsen, N. T., Christensen, S. M., Astrup, A., & Raben, A. (2016). Meals based on vegetable protein sources (beans and peas) are more satiating than meals based on animal protein sources (veal and pork) – a randomized cross-over meal test study. Food & Nutrition Research, 60(1), 32634.",
+        pdfUrl: "https://doi.org/10.3402/fnr.v60.32634"
+    },
+    {
+        id: 3,
+        tagZh: "穩糖護代謝",
+        tagEn: "Metabolic Health",
+        titleZh: "3. 穩糖護代謝：大幅降低 35%～53% 糖尿病風險",
+        titleEn: "3. Steady Blood Sugar: 35%–53% Lower Diabetes Risk",
+        excerptZh: "豆類與全穀物消化吸收較慢，有助維持血糖平穩；由葷轉素更能降低高達 53% 風險。",
+        excerptEn: "Slow-digesting legumes and whole grains stabilize blood sugar, cutting diabetes risk by up to 53% when switching to vegetarian diets.",
+        bodyZh: "以豆類和蔬食為主的飲食，不僅減少了動物性脂肪，也讓人自然減少對精製甜食的依賴。豆類與全穀物中的優質碳水化合物與纖維消化吸收較慢，有助於維持血糖平穩；慈濟健康研究追蹤證實，長期吃素可降低 35% 糖尿病風險，由葷轉素更能降低高達 53%！",
+        bodyEn: "Plant-based diets centered on legumes and whole grains reduce animal fat intake and sugar cravings. Their complex carbohydrates and fiber digest slowly to keep blood glucose steady. Tzu Chi Health Study data shows long-term vegetarians have a 35% lower risk of diabetes, and switching from omnivorous to vegetarian diets lowers risk by 53%.",
+        ref: "參考文獻：Chiu, T. H. T., Pan, W. H., Lin, M. N., & Lin, C. L. (2018). Vegetarian diet, change in dietary patterns, and diabetes risk: a prospective study. Nutrition & Diabetes, 8(1), 12.",
+        pdfUrl: "https://doi.org/10.1038/s41387-018-0022-4"
+    },
+    {
+        id: 4,
+        tagZh: "腸道好菌",
+        tagEn: "Gut Microbiome",
+        titleZh: "4. 腸道清道夫：21,561 人實證養出抗發炎好菌",
+        titleEn: "4. Gut Cleanser: 21,561-Person Study on Anti-Inflammatory Microbes",
+        excerptZh: "蔬菜與黑豆的膳食纖維是益生菌最愛的養分，能養出產丁酸、抗發炎的健康好菌。",
+        excerptEn: "Dietary fiber from vegetables and black beans nourishes beneficial gut bacteria that reduce inflammation and protect heart health.",
+        bodyZh: "蔬菜與豆類（尤其是黑豆）中豐富的膳食纖維，就像腸道的天然清道夫，能促進腸胃蠕動、維持消化道順暢。同時，這項針對 21,561 人的跨國研究證實，膳食纖維也是腸道益生菌最愛的養分，能幫助養出更多產丁酸、抗發炎、保護心血管的健康好菌。",
+        bodyEn: "Abundant dietary fiber in vegetables and legumes—especially black beans—acts as a natural intestinal cleanser. A large-scale study across 21,561 individuals confirmed that plant fiber feeds beneficial gut microbes that produce short-chain fatty acids, lowering inflammation and supporting cardiovascular health.",
+        ref: "參考文獻：Fackelmann, G., Manghi, P., Carlino, N., Heidrich, V., Piccinno, G., Ricci, L., ... & Segata, N. (2025). Gut microbiome signatures of vegan, vegetarian and omnivore diets and associated health outcomes across 21,561 individuals. Nature Microbiology, 10(1), 41–52.",
+        pdfUrl: "https://doi.org/10.1038/s41564-024-01870-z"
+    },
+    {
+        id: 5,
+        tagZh: "快樂營養素",
+        tagEn: "Mood & Wellness",
+        titleZh: "5. 快樂營養素：大豆異黃酮帶來溫和好心情",
+        titleEn: "5. Mood-Boosting Nutrients: Soy Isoflavones for Emotional Balance",
+        excerptZh: "大豆中的天然大豆異黃酮有助調節情緒、舒緩低落感，吃豆腐或無糖豆漿就能補充。",
+        excerptEn: "Natural soy isoflavones in tofu and unsweetened soy milk help regulate mood and ease low spirits.",
+        bodyZh: "大豆中富含天然的大豆異黃酮，有助於調節情緒、舒緩低落感，對女性尤其友善。平時多吃豆腐或喝無糖豆漿，就能為身體帶來溫和的愉悅感，讓好心情不再需要靠吃糖或喝含糖飲料來滿足。",
+        bodyEn: "Soybeans are rich in natural isoflavones that help regulate mood and alleviate depressive symptoms, offering particular benefits for women. Regularly enjoying tofu or unsweetened soy milk provides a gentle emotional lift without relying on sugary snacks or drinks.",
+        ref: "參考文獻：Messina, M., & Gleason, C. (2016). Evaluation of the potential antidepressant effects of soybean isoflavones. Menopause, 23(12), 1348–1360.",
+        pdfUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5181104/"
+    },
+    {
+        id: 6,
+        tagZh: "蛋白質互補法",
+        tagEn: "Amino Acid Synergy",
+        titleZh: "6. 蛋白質互補法：豆類＋米飯，胺基酸更完整",
+        titleEn: "6. Protein Complementation: Beans + Rice for Complete Amino Acids",
+        excerptZh: "豆類與米飯的胺基酸完美互補，日常搭配一起吃，就能提供媲美肉類的完整蛋白質！",
+        excerptEn: "Combining legumes with grains balances lysine and methionine to deliver complete essential amino acids.",
+        bodyZh: "植物性食物同樣含有所有人體必需的胺基酸，只是比例略有不同——豆類較缺乏甲硫胺酸（蛋胺酸），而米飯等穀物則較缺乏離胺酸（賴胺酸）。只要在日常飲食中將「豆類＋米飯」搭配一起吃，兩者的胺基酸就能完美互補，提供媲美肉類的完整蛋白質！",
+        bodyEn: "Plant foods contain all essential amino acids in varying proportions: legumes are rich in lysine but lower in methionine, whereas grains like rice are rich in methionine but lower in lysine. Eating beans and rice together across your day creates complete amino acid synergy comparable to animal protein.",
+        ref: "參考文獻：Mariotti, F., & Gardner, C. D. (2019). Dietary protein and amino acids in vegetarian diets—A review. Nutrients, 11(11), 2661.",
+        pdfUrl: "https://doi.org/10.3390/nu11112661"
+    }
+];
+
+    /* =====================================================================
+2. 食材資料庫（完整對應 images/ 資料夾裡裁切好的全部 33 張手繪去背圖！）
+       ===================================================================== */
+   const FOODS_DATA = [
+      // 🌱 植物性蛋白主力 (Plant Protein - 6 items)
+      { id: "soymilk", img: "./images/soymilk.png", zh: "無糖豆漿 (190ml/1份)", en: "Unsweetened Soy Milk (190ml)", protein: 7, kcal: 55, isPlant: true, category: "plant_protein", zone: "dairy" },
+      { id: "tofu", img: "./images/tofu.png", zh: "傳統板豆腐 (80g/1份)", en: "Firm Tofu (80g)", protein: 7, kcal: 75, isPlant: true, category: "plant_protein", zone: "protein" },
+      { id: "tempeh", img: "./images/tempeh.png", zh: "天貝 (55g/1份)", en: "Tempeh (55g)", protein: 10, kcal: 110, isPlant: true, category: "plant_protein", zone: "protein" },
+      { id: "edamame_bean", img: "./images/edamame_bean.png", zh: "毛豆仁 (50g/1份)", en: "Shelled Edamame (50g)", protein: 7, kcal: 75, isPlant: true, category: "plant_protein", zone: "protein" },
+      { id: "edamame_pod", img: "./images/edamame_pod.png", zh: "帶莢毛豆 (100g/1盤)", en: "Edamame Pods (100g)", protein: 7, kcal: 75, isPlant: true, category: "plant_protein", zone: "protein" },
+      { id: "soybeans", img: "./images/soybeans.png", zh: "熟黃豆 (1/3碗/乾20g)", en: "Cooked Soybeans (1/3 bowl)", protein: 7, kcal: 75, isPlant: true, category: "plant_protein", zone: "protein" },
+
+      // 🌾 全穀雜糧與澱粉豆 (Grains & Starchy Beans - 8 items)
+      { id: "chickpea", img: "./images/chickpea.png", zh: "鷹嘴豆 (乾25g/熟1/3碗)", en: "Chickpeas (25g dry)", protein: 5, kcal: 70, isPlant: true, category: "grain", zone: "grain" },
+      { id: "redbeans", img: "./images/redbeans.png", zh: "紅豆 (乾25g/熟1/3碗)", en: "Red Beans (25g dry)", protein: 5, kcal: 70, isPlant: true, category: "grain", zone: "grain" },
+      { id: "rice_multigrain", img: "./images/rice_multigrain.png", zh: "五穀雜糧飯 (1碗/4份)", en: "Multigrain Rice (1 bowl)", protein: 8, kcal: 280, isPlant: true, category: "grain", zone: "grain" },
+      { id: "rice_white", img: "./images/rice_white.png", zh: "白米飯 (1碗/4份)", en: "White Rice (1 bowl)", protein: 8, kcal: 280, isPlant: true, category: "grain", zone: "grain" },
+      { id: "toast", img: "./images/toast.png", zh: "全麥吐司 (2片薄片/3份)", en: "Whole Wheat Toast (2 slices)", protein: 6, kcal: 210, isPlant: true, category: "grain", zone: "grain" },
+      { id: "purple_sweet_potato", img: "./images/purple_sweet_potato.png", zh: "紫地瓜 (1條小/110g)", en: "Purple Sweet Potato (110g)", protein: 4, kcal: 140, isPlant: true, category: "grain", zone: "grain" },
+      { id: "potato", img: "./images/potato.png", zh: "馬鈴薯 (1顆中/180g)", en: "Potato (180g)", protein: 4, kcal: 140, isPlant: true, category: "grain", zone: "grain" },
+      { id: "corn", img: "./images/corn.png", zh: "甜玉米 (1根/1.5份)", en: "Sweet Corn (1 ear)", protein: 3, kcal: 105, isPlant: true, category: "grain", zone: "grain" },
+
+      // 🥬 蔬菜與水果類 (Vegetables & Fruits - 8 items)
+      { id: "bokchoy", img: "./images/bokchoy.png", zh: "青江菜 (100g/1份)", en: "Bok Choy (100g)", protein: 1.5, kcal: 25, isPlant: true, category: "veggie_fruit", zone: "veggie" },
+      { id: "broccoli", img: "./images/broccoli.png", zh: "綠花椰菜 (100g/1份)", en: "Broccoli (100g)", protein: 1, kcal: 25, isPlant: true, category: "veggie_fruit", zone: "veggie" },
+      { id: "carrot", img: "./images/carrot.png", zh: "紅蘿蔔 (100g/1份)", en: "Carrot (100g)", protein: 1, kcal: 25, isPlant: true, category: "veggie_fruit", zone: "veggie" },
+      { id: "greenbean_stick", img: "./images/greenbean_stick.png", zh: "四季豆 (100g/1份)", en: "Green Beans (100g)", protein: 1, kcal: 25, isPlant: true, category: "veggie_fruit", zone: "veggie" },
+      { id: "mushroom", img: "./images/mushroom.png", zh: "香菇 (100g/1份)", en: "Shiitake Mushroom (100g)", protein: 2, kcal: 25, isPlant: true, category: "veggie_fruit", zone: "veggie" },
+      { id: "orange", img: "./images/orange.png", zh: "柳丁 (1顆/130g)", en: "Orange (130g)", protein: 0, kcal: 60, isPlant: true, category: "veggie_fruit", zone: "fruit" },
+      { id: "pear", img: "./images/pear.png", zh: "芭樂・梨子 (1份)", en: "Guava / Pear (1 serving)", protein: 0, kcal: 60, isPlant: true, category: "veggie_fruit", zone: "fruit" },
+      { id: "apple", img: "./images/apple.png", zh: "蘋果 (小1顆/125g)", en: "Apple (125g)", protein: 0, kcal: 60, isPlant: true, category: "veggie_fruit", zone: "fruit" },
+
+      // 🥜 堅果種子與飲水 (Nuts, Seeds & Water - 5 items)
+      { id: "almond", img: "./images/almond.png", zh: "杏仁果 (5粒/7g)", en: "Almonds (5 pcs / 7g)", protein: 2, kcal: 45, isPlant: true, category: "nuts_water", zone: "extra" },
+      { id: "peanut", img: "./images/peanut.png", zh: "花生仁 (10粒/13g)", en: "Peanuts (10 pcs / 13g)", protein: 4, kcal: 45, isPlant: true, category: "nuts_water", zone: "extra" },
+      { id: "walnut", img: "./images/walnut.png", zh: "核桃仁 (2粒/7g)", en: "Walnuts (2 pcs / 7g)", protein: 1, kcal: 45, isPlant: true, category: "nuts_water", zone: "extra" },
+      { id: "cashew", img: "./images/cashew.png", zh: "腰果 (5粒/10g)", en: "Cashews (5 pcs / 10g)", protein: 2, kcal: 45, isPlant: true, category: "nuts_water", zone: "extra" },
+      { id: "water", img: "./images/water.png", zh: "白開水 (300ml)", en: "Water (300ml)", protein: 0, kcal: 0, isPlant: true, category: "nuts_water", zone: "extra" },
+
+      // 🥚 動物性蛋白與乳品對照 (Animal Comparison - 6 items)
+      { id: "egg", img: "./images/egg.png", zh: "水煮蛋 (1顆/55g)", en: "Boiled Egg (55g)", protein: 7, kcal: 75, isPlant: false, category: "animal", zone: "protein" },
+      { id: "chicken", img: "./images/chicken.png", zh: "雞腿肉 (40g/1份)", en: "Chicken Drumstick (40g)", protein: 7, kcal: 55, isPlant: false, category: "animal", zone: "protein" },
+      { id: "fish", img: "./images/fish.png", zh: "鮮魚片 (35g/1份)", en: "Fish Fillet (35g)", protein: 7, kcal: 55, isPlant: false, category: "animal", zone: "protein" },
+      { id: "shrimp", img: "./images/shrimp.png", zh: "鮮蝦仁 (50g/約4~5隻)", en: "Shrimp (50g)", protein: 7, kcal: 55, isPlant: false, category: "animal", zone: "protein" },
+      { id: "meat", img: "./images/meat.png", zh: "豬／牛排 (35g/1份)", en: "Pork / Beef Steak (35g)", protein: 7, kcal: 75, isPlant: false, category: "animal", zone: "protein" },
+      { id: "milk", img: "./images/milk.png", zh: "全脂鮮奶 (1杯/240ml)", en: "Whole Milk (240ml)", protein: 8, kcal: 150, isPlant: false, category: "animal", zone: "dairy" }
+    ];
+
+    /* =====================================================================
+3. 中英文雙語字典 (Bilingual i18n)
+       ===================================================================== */
+    const I18N = {
+      zh: {
+        brandTitle: "蛋白補一補",
+        brandSub: "菜菜樂園 Veggie Planet",
+        step1: "1. 測測 BMI & 蛋白質",
+        step2: "2. 一分鐘我的餐盤",
+        step3: "3. 恭喜過關 & 解析",
+        heroTag: "🌱 互動式植物蛋白營養小遊戲",
+        heroTitle: "蛋白補一補 · 每天吃對好蛋白！",
+        heroDesc: "跟著淘米 Tommy 與小豆弟一起算算每日蛋白質目標，挑戰 1 分鐘配出滿分餐盤！",
+        heroSpeech: "嗨！我是淘米和小豆弟，先點下面測測你需要多少蛋白質吧！💪",
+        openBmiBtn: "點我展開：計算 BMI ＆ 每日蛋白質需求",
+        heightLabel: "你的身高 (cm)",
+        weightLabel: "你的體重 (kg)",
+        quickPick: "快速代入體重：",
+        bmiResultLabel: "你的 BMI 指數",
+        proteinNeedLabel: "你需要多少蛋白質 (體重 × 1)",
+        proteinSub: "每公斤體重 × 1g 蛋白質",
+        formulaNote: "💡 小知識：一般健康成人每日建議蛋白質為「體重(kg) × 1g」；若為全素飲食或有運動習慣，建議可提升至 1.1～1.2 倍喔！",
+        startGameBtn: "遊戲開始！挑戰我的餐盤",
+        mnemonicSectionTitle: "我的餐盤六大口訣（跟著手勢與代表圖一起配餐！）",
+        r1Title: "每天早晚一杯奶",
+        r1Hint: "無糖豆漿／鮮奶 1 杯",
+        r2Title: "每餐水果拳頭大",
+        r2Hint: "水果約 1 個拳頭大",
+        r3Title: "菜比水果多一點",
+        r3Hint: "當季蔬菜多吃一點",
+        r4Title: "飯跟蔬菜一樣多",
+        r4Hint: "全穀雜糧／澱粉豆 1 拳",
+        r5Title: "豆魚蛋肉一掌心",
+        r5Hint: "豆類優先約 1 個掌心",
+        r6Title: "堅果種子一茶匙",
+        r6Hint: "每餐堅果 1 茶匙＋喝水",
+        targetBadge: "今日目標：",
+        plateTitle: "🍽️ 我的餐盤 (點擊食物移除)",
+        zoneDairy: "早晚一杯奶/豆奶",
+        zoneFruit: "水果拳頭大",
+        zoneVeggie: "菜比水果多一點",
+        zoneProtein: "豆魚蛋肉一掌心",
+        zoneGrain: "飯跟蔬菜一樣多",
+        zoneExtra: "堅果一茶匙＆水",
+        finishEarlyBtn: "配好了！看解析 ✓",
+        clearBtn: "清空",
+        foodPickerTitle: "🎨 點選食材放入餐盤 (33種)",
+        plantMarkHint: "🌱 = 植物性食材",
+        tabAll: "全部 (33)",
+        tabPlantProtein: "🌱 植物蛋白",
+        tabGrain: "🌾 全穀澱粉豆",
+        tabVf: "🥬 蔬菜水果",
+        tabNuts: "🥜 堅果＆水",
+        tabAnimal: "🥚 蛋奶肉",
+        yourNutritionTitle: "📊 你的營養即時分析",
+        proteinProgLabel: "蛋白質達成率",
+        plantRatioLabel: "🌱 植物性蛋白佔比",
+        totalKcalLabel: "總熱量參考：",
+        checklistTitle: "六大口訣達成進度：",
+        m1: "1. 每天早晚一杯奶",
+        m2: "2. 每餐水果拳頭大",
+        m3: "3. 菜比水果多一點",
+        m4: "4. 飯跟蔬菜一樣多",
+        m5: "5. 豆魚蛋肉一掌心",
+        m6: "6. 堅果種子一茶匙",
+        litTitle: "📚 營養文獻與科普文章閱讀",
+        litSub: "點擊卡片閱讀重點",
+        analysisTitle: "🎉 恭喜完成挑戰！專屬份量解析",
+        portionConvertTitle: "🖐️ 換算成日常好懂的「植物蛋白份量」：",
+        playAgainBtn: "🔄 再玩一次",
+        backHomeBtn: "🏠 回首頁"
+      },
+      en: {
+        brandTitle: "Protein Boost",
+        brandSub: "Veggie Planet",
+        step1: "1. BMI & Protein Goal",
+        step2: "2. 1-Min My Plate",
+        step3: "3. Congrats & Analysis",
+        heroTag: "🌱 Interactive Plant-Protein Nutrition Game",
+        heroTitle: "Protein Boost · Eat Smart Plant Protein!",
+        heroDesc: "Join Tommy & Little Bean to calculate your daily protein target and complete the 1-minute My Plate challenge!",
+        heroSpeech: "Hi! We're Tommy & Little Bean! Tap below to check your BMI & daily protein target! 💪",
+        openBmiBtn: "Click to Open: BMI & Daily Protein Calculator",
+        heightLabel: "Your Height (cm)",
+        weightLabel: "Your Weight (kg)",
+        quickPick: "Quick Weight:",
+        bmiResultLabel: "Your BMI",
+        proteinNeedLabel: "Daily Protein Needed (Weight × 1)",
+        proteinSub: "1g protein per kg body weight",
+        formulaNote: "💡 Tip: Healthy adults generally need Weight (kg) × 1g of protein daily (or 1.1–1.2g for active lifestyles).",
+        startGameBtn: "Start Game! Build My Plate",
+        mnemonicSectionTitle: "My Plate 6 Mnemonics (Follow the Hand Gestures & Icons!)",
+        r1Title: "1 Cup Milk / Soy Milk",
+        r1Hint: "Morning & night cup",
+        r2Title: "Fist-Sized Fruit",
+        r2Hint: "1 fist of fruit per meal",
+        r3Title: "Veggies > Fruit",
+        r3Hint: "Slightly more veggies",
+        r4Title: "Grains = Veggies",
+        r4Hint: "1 fist whole grains/beans",
+        r5Title: "Palm-Sized Protein",
+        r5Hint: "Beans & soy first",
+        r6Title: "1 Tsp Nuts & Seeds",
+        r6Hint: "Plus plenty of water",
+        targetBadge: "Daily Goal:",
+        plateTitle: "🍽️ My Plate (Tap item to remove)",
+        zoneDairy: "Soy / Milk Cup",
+        zoneFruit: "Fist-Sized Fruit",
+        zoneVeggie: "More Veggies",
+        zoneProtein: "Palm-Sized Protein",
+        zoneGrain: "Grains = Veggies",
+        zoneExtra: "1 Tsp Nuts & Water",
+        finishEarlyBtn: "Done! View Analysis ✓",
+        clearBtn: "Clear",
+        foodPickerTitle: "🎨 Tap Foods to Add (33 Items)",
+        plantMarkHint: "🌱 = Plant-Based",
+        tabAll: "All (33)",
+        tabPlantProtein: "🌱 Plant Protein",
+        tabGrain: "🌾 Grains & Beans",
+        tabVf: "🥬 Veggies & Fruit",
+        tabNuts: "🥜 Nuts & Water",
+        tabAnimal: "🥚 Egg/Dairy/Meat",
+        yourNutritionTitle: "📊 Your Nutrition Live Stats",
+        proteinProgLabel: "Protein Goal Progress",
+        plantRatioLabel: "🌱 Plant Protein Ratio",
+        totalKcalLabel: "Total Calories:",
+        checklistTitle: "My Plate 6 Rules Checklist:",
+        m1: "1. 1 Cup Milk / Soy Milk",
+        m2: "2. Fist-Sized Fruit",
+        m3: "3. Veggies > Fruit",
+        m4: "4. Grains = Veggies",
+        m5: "5. Palm-Sized Protein",
+        m6: "6. 1 Tsp Nuts & Seeds",
+        litTitle: "📚 Nutrition Literature & Articles",
+        litSub: "Click a card to read",
+        analysisTitle: "🎉 Well Done! Your Portion Analysis",
+        portionConvertTitle: "🖐️ Daily Plant-Protein Portion Equivalents:",
+        playAgainBtn: "🔄 Play Again",
+        backHomeBtn: "🏠 Back to Home"
+      }
+    };
+
+    /* =====================================================================
+4. 狀態管理與互動邏輯 (Game State & JavaScript Logic)
+       ===================================================================== */
+    let currentLang = "zh";
+    let userWeight = 55;
+    let userHeight = 165;
+    let targetProtein = 55;
+    let selectedFoods = [];
+    let currentFilter = "all";
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function toggleLanguage() {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      recalcMetrics();
+      renderFoodCards();
+      updatePlateAndNutrition();
+      renderArticles();
+      if (document.getElementById("page-3").classList.contains("active")) {
+        renderAnalysisPage();
+      }
+    }
+
+    function toggleBmiPanel() {
+      const panel = document.getElementById("bmiPanel");
+      panel.classList.toggle("open");
+    }
+
+    function setQuickWeight(w) {
+      document.getElementById("weightInput").value = w;
+      recalcMetrics();
+    }
+
+    function recalcMetrics() {
+      const h = parseFloat(document.getElementById("heightInput").value) || 165;
+      const w = parseFloat(document.getElementById("weightInput").value) || 55;
+      userHeight = Math.max(100, Math.min(230, h));
+      userWeight = Math.max(25, Math.min(200, w));
+      targetProtein = Math.round(userWeight * 1);
+
+      const bmi = userWeight / Math.pow(userHeight / 100, 2);
+      document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+
+      let statusText = "";
+      if (currentLang === "zh") {
+        if (bmi < 18.5) statusText = "體重過輕 (需多補充優質蛋白)";
+        else if (bmi < 24) statusText = "健康體位 (標準範圍)";
+        else if (bmi < 27) statusText = "體重過重 (建議高纖植物蛋白)";
+        else statusText = "輕度以上肥胖 (推薦低脂豆類)";
+        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / 天`;
+        document.getElementById("gameTargetLabel").textContent = `${targetProtein}g 蛋白質`;
+      } else {
+        if (bmi < 18.5) statusText = "Underweight (Boost Protein)";
+        else if (bmi < 24) statusText = "Healthy Weight (Normal)";
+        else if (bmi < 27) statusText = "Overweight (Try High-Fiber Soy)";
+        else statusText = "Obese Range (Low-Fat Plant Protein)";
+        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / day`;
+        document.getElementById("gameTargetLabel").textContent = `${targetProtein}g Protein`;
+      }
+      document.getElementById("bmiStatus").textContent = statusText;
+    }
+
+    function goToPage(pageNum) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${pageNum}`).classList.add("active");
+
+      for (let i = 1; i <= 3; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        pill.classList.remove("active", "done");
+        if (i === pageNum) pill.classList.add("active");
+        else if (i < pageNum) pill.classList.add("done");
+      }
+
+      if (pageNum !== 2 && timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startGame() {
+      recalcMetrics();
+      selectedFoods = [];
+      goToPage(2);
+      renderFoodCards();
+      updatePlateAndNutrition();
+      startCountdown();
+    }
+
+    function replayGame() {
+      startGame();
+    }
+
+    function startCountdown() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerSeconds = 60;
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.classList.remove("urgent");
+      timerEl.textContent = "01:00";
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const secs = String(timerSeconds % 60).padStart(2, "0");
+        timerEl.textContent = `${mins}:${secs}`;
+
+        if (timerSeconds <= 10) {
+          timerEl.classList.add("urgent");
+        }
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          finishGame();
+        }
+      }, 1000);
+    }
+
+    function setFoodFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderFoodCards();
+    }
+
+    function renderFoodCards() {
+      const grid = document.getElementById("foodGrid");
+      grid.innerHTML = "";
+      const filtered = FOODS_DATA.filter(f => currentFilter === "all" || f.category === currentFilter);
+
+      filtered.forEach(food => {
+        const card = document.createElement("div");
+        card.className = `food-card ${food.isPlant ? "plant-badge" : ""}`;
+        card.onclick = () => addFoodToPlate(food.id);
+        card.innerHTML = `
+          <img src="${food.img}" alt="${food[currentLang]}" loading="lazy" />
+          <div class="food-name">${food[currentLang]}</div>
+          <div class="food-stats">${currentLang === "zh" ? "蛋白質" : "Protein"} ${food.protein}g</div>
+          <div class="food-kcal">${food.kcal} kcal</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addFoodToPlate(foodId) {
+      const food = FOODS_DATA.find(f => f.id === foodId);
+      if (!food) return;
+      selectedFoods.push({ ...food, uid: Date.now() + Math.random() });
+      updatePlateAndNutrition();
+    }
+
+    function removeFoodFromPlate(uid) {
+      selectedFoods = selectedFoods.filter(item => item.uid !== uid);
+      updatePlateAndNutrition();
+    }
+
+    function resetPlate() {
+      selectedFoods = [];
+      updatePlateAndNutrition();
+    }
+
+    function updatePlateAndNutrition() {
+      const zones = ["dairy", "fruit", "veggie", "protein", "grain", "extra"];
+      zones.forEach(z => {
+        const el = document.getElementById(`zone-${z}`);
+        if (el) el.innerHTML = "";
+      });
+
+      let totalProtein = 0;
+      let plantProtein = 0;
+      let totalKcal = 0;
+      const matchedZones = new Set();
+
+      selectedFoods.forEach(item => {
+        totalProtein += item.protein;
+        if (item.isPlant) plantProtein += item.protein;
+        totalKcal += item.kcal;
+        matchedZones.add(item.zone);
+
+        const zoneContainer = document.getElementById(`zone-${item.zone}`);
+        if (zoneContainer) {
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.className = "plate-food-chip";
+          img.title = currentLang === "zh" ? `點擊移除 ${item.zh}` : `Click to remove ${item.en}`;
+          img.onclick = () => removeFoodFromPlate(item.uid);
+          zoneContainer.appendChild(img);
+        }
+      });
+
+      totalProtein = Math.round(totalProtein * 10) / 10;
+      plantProtein = Math.round(plantProtein * 10) / 10;
+
+      const pct = Math.min(100, Math.round((totalProtein / targetProtein) * 100));
+      const plantPct = totalProtein > 0 ? Math.round((plantProtein / totalProtein) * 100) : 0;
+
+      document.getElementById("proteinProgText").textContent = `${totalProtein}g / ${targetProtein}g (${pct}%)`;
+      document.getElementById("proteinBar").style.width = `${pct}%`;
+
+      document.getElementById("plantRatioText").textContent = `${plantPct}%`;
+      document.getElementById("plantBar").style.width = `${plantPct}%`;
+      document.getElementById("totalKcalText").textContent = `${totalKcal} kcal`;
+
+      zones.forEach(z => {
+        const li = document.getElementById(`chk-${z}`);
+        const topCard = document.getElementById(`card-rule-${z}`);
+        if (li) {
+          const statusSpan = li.querySelector(".chk-status");
+          if (matchedZones.has(z)) {
+            li.classList.add("matched");
+            if (statusSpan) statusSpan.textContent = "✅";
+          } else {
+            li.classList.remove("matched");
+            if (statusSpan) statusSpan.textContent = "⬜";
+          }
+        }
+        if (topCard) {
+          if (matchedZones.has(z)) topCard.classList.add("active-rule");
+          else topCard.classList.remove("active-rule");
+        }
+      });
+
+      const tagsWrap = document.getElementById("selectedTags");
+      tagsWrap.innerHTML = "";
+      selectedFoods.forEach(item => {
+        const tag = document.createElement("span");
+        tag.className = "sel-tag";
+        tag.textContent = `${item[currentLang]} ✕`;
+        tag.onclick = () => removeFoodFromPlate(item.uid);
+        tagsWrap.appendChild(tag);
+      });
+    }
+
+    function finishGame() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      goToPage(3);
+      renderArticles();
+      renderAnalysisPage();
+    }
+
+    function renderAnalysisPage() {
+      let totalProtein = 0;
+      let plantProtein = 0;
+      let animalProtein = 0;
+      let hasGrainOrBean = false;
+
+      selectedFoods.forEach(item => {
+        totalProtein += item.protein;
+        if (item.isPlant) plantProtein += item.protein;
+        else animalProtein += item.protein;
+        if (item.zone === "grain") hasGrainOrBean = true;
+      });
+
+      totalProtein = Math.round(totalProtein * 10) / 10;
+      plantProtein = Math.round(plantProtein * 10) / 10;
+      const plantPct = totalProtein > 0 ? Math.round((plantProtein / totalProtein) * 100) : 0;
+
+      const tofuPalms = (targetProtein * 0.5 / 14).toFixed(1);
+      const soyCups = 2;
+      const tempehServings = Math.max(1, Math.round((targetProtein - 14) / 10));
+
+      const headlineEl = document.getElementById("resultHeadline");
+      const sublineEl = document.getElementById("resultSubline");
+      const boxesEl = document.getElementById("portionBoxes");
+      const adviceEl = document.getElementById("personalizedAdvice");
+
+      if (currentLang === "zh") {
+        headlineEl.textContent = totalProtein >= targetProtein
+          ? `🎉 恭喜完成挑戰！你配出了 ${totalProtein}g 蛋白質（目標 ${targetProtein}g）`
+          : `🎉 恭喜完成挑戰！目前配出 ${totalProtein}g（距離目標 ${targetProtein}g 還差 ${Math.max(0, Math.round((targetProtein - totalProtein)*10)/10)}g）`;
+        sublineEl.textContent = `淘米給你一個大大的讚！你的植物性蛋白佔比為 ${plantPct}%，看看每天怎麼輕鬆吃夠：`;
+
+        boxesEl.innerHTML = `
+          <div class="portion-box">
+            <img src="./images/soymilk.png" alt="Soy Milk" />
+            <div class="num">早晚各 1 杯</div>
+            <div class="desc">無糖豆漿 (約 14g 蛋白)</div>
+          </div>
+          <div class="portion-box">
+            <img src="./images/tofu.png" alt="Tofu" />
+            <div class="num">約 ${tofuPalms} 掌心</div>
+            <div class="desc">板豆腐／毛豆仁</div>
+          </div>
+          <div class="portion-box">
+            <img src="./images/tempeh.png" alt="Tempeh" />
+            <div class="num">或 ${tempehServings} 份天貝</div>
+            <div class="desc">高纖發酵植物蛋白</div>
+          </div>
+        `;
+
+        let tipsHtml = `<strong>🌱 淘米＆小豆弟的營養解析：</strong><br/>`;
+        if (totalProtein === 0) {
+          tipsHtml += `你剛剛還沒把食物放進餐盤喔！建議每天早晚各 1 杯無糖豆漿（14g），午晚餐各搭配 1 掌心板豆腐或天貝（約 30g），再加上毛豆與全穀雜糧，就能輕鬆達到 <strong>${targetProtein}g</strong> 目標！`;
+        } else if (animalProtein > 0 && plantPct < 70) {
+          tipsHtml += `你選了部分動物性蛋白（${animalProtein}g），這在日常飲食很常見！不過你知道嗎？<strong>豆類與蛋肉不一樣</strong>：如果把其中一份肉類換成「板豆腐＋無糖豆漿」，蛋白質一樣充足，卻能減少飽和脂肪與膽固醇，還能多攝取膳食纖維與大豆異黃酮！`;
+        } else {
+          tipsHtml += `太厲害了！你的餐盤以植物性蛋白為主角（佔比 <strong>${plantPct}%</strong>），零膽固醇又富含膳食纖維與色胺酸，有助於維持腸道健康與好心情！`;
+        }
+
+        if (hasGrainOrBean) {
+          tipsHtml += `<br/><br/>✨ <strong>胺基酸互補加分：</strong>你同時選了豆類與五穀雜糧／鷹嘴豆／紅豆，成功達成「胺基酸互補」，讓植物蛋白吸收率大幅提升！`;
+        } else {
+          tipsHtml += `<br/><br/>💡 <strong>吃好蛋白小撇步：</strong>下次記得搭配「五穀雜糧飯、鷹嘴豆、紅豆或全麥吐司」，讓豆類的離胺酸與穀類的甲硫胺酸互補，營養更完整！`;
+        }
+        adviceEl.innerHTML = tipsHtml;
+      } else {
+        headlineEl.textContent = totalProtein >= targetProtein
+          ? `🎉 Well Done! You built ${totalProtein}g protein (Goal: ${targetProtein}g)`
+          : `🎉 Well Done! You built ${totalProtein}g (${Math.max(0, Math.round((targetProtein - totalProtein)*10)/10)}g away from ${targetProtein}g)`;
+        sublineEl.textContent = `Tommy gives you two thumbs up! Your plant protein ratio is ${plantPct}% — here is your daily portion guide:`;
+
+        boxesEl.innerHTML = `
+          <div class="portion-box">
+            <img src="./images/soymilk.png" alt="Soy Milk" />
+            <div class="num">${soyCups} Cups / Day</div>
+            <div class="desc">Unsweetened Soy Milk (~14g)</div>
+          </div>
+          <div class="portion-box">
+            <img src="./images/tofu.png" alt="Tofu" />
+            <div class="num">~${tofuPalms} Palms</div>
+            <div class="desc">Firm Tofu / Edamame</div>
+          </div>
+          <div class="portion-box">
+            <img src="./images/tempeh.png" alt="Tempeh" />
+            <div class="num">Or ${tempehServings} Servings</div>
+            <div class="desc">Fermented Tempeh</div>
+          </div>
+        `;
+
+        let tipsHtml = `<strong>🌱 Tommy & Little Bean's Nutrition Insights:</strong><br/>`;
+        if (animalProtein > 0 && plantPct < 70) {
+          tipsHtml += `You included ${animalProtein}g of animal protein. Did you know? <strong>Beans differ from eggs & meat</strong>: swapping one meat portion for firm tofu + soy milk delivers equal protein with zero cholesterol and rich dietary fiber!`;
+        } else {
+          tipsHtml += `Awesome job! Your plate shines with <strong>${plantPct}% plant-based protein</strong>—cholesterol-free, fiber-rich, and packed with tryptophan to support a positive mood!`;
+        }
+        tipsHtml += hasGrainOrBean
+          ? `<br/><br/>✨ <strong>Amino Acid Bonus:</strong> Pairing legumes with whole grains/chickpeas/red beans unlocks complete amino acid complementation!`
+          : `<br/><br/>💡 <strong>Pro Tip:</strong> Pair soy foods with multigrain rice, chickpeas, red beans, or whole-wheat toast to achieve complete amino acid complementation!`;
+        adviceEl.innerHTML = tipsHtml;
+      }
+    }
+
+    function renderArticles() {
+      const container = document.getElementById("articlesContainer");
+      container.innerHTML = "";
+      ARTICLES_DATA.forEach(art => {
+        const card = document.createElement("div");
+        card.className = "article-card";
+        card.onclick = () => openArticleModal(art);
+        card.innerHTML = `
+          <div class="article-meta">📌 ${currentLang === "zh" ? art.tagZh : art.tagEn}</div>
+          <div class="article-title">${currentLang === "zh" ? art.titleZh : art.titleEn}</div>
+          <div class="article-excerpt">${currentLang === "zh" ? art.excerptZh : art.excerptEn}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openArticleModal(art) {
+      document.getElementById("modalTag").textContent = currentLang === "zh" ? art.tagZh : art.tagEn;
+      document.getElementById("modalTitle").textContent = currentLang === "zh" ? art.titleZh : art.titleEn;
+      document.getElementById("modalBody").textContent = currentLang === "zh" ? art.bodyZh : art.bodyEn;
+      document.getElementById("modalRef").textContent = art.ref;
+      const pdfBtn = document.getElementById("modalPdfBtn");
+      if (pdfBtn) {
+        pdfBtn.href = art.pdfUrl || "#";
+      }
+      document.getElementById("articleModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("articleModal").classList.remove("open");
+    }
+
+    // Initialize on load
+    recalcMetrics();
+    renderFoodCards();
+    renderArticles();
+  </script>
