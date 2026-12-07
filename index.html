@@ -1411,7 +1411,7 @@
 </div>
   </div>
 
- <script>
+<script>
     /* =====================================================================
 1. 文獻與新聞資料區（日後在 GitHub 上直接修改這裡就能新增文章！）
        ===================================================================== */
@@ -1545,28 +1545,28 @@ const ARTICLES_DATA = [
     ];
 
     /* =====================================================================
-3. 中英文雙語字典 (Bilingual i18n)
+3. 中英文雙語字典 (Bilingual i18n - 單餐 2:3:3 比例 + 90秒挑戰版本)
        ===================================================================== */
     const I18N = {
       zh: {
         brandTitle: "蛋白補一補",
         brandSub: "菜菜樂園 Veggie Planet",
-        step1: "1. 測測 BMI & 蛋白質",
-        step2: "2. 一分鐘我的餐盤",
-        step3: "3. 恭喜過關 & 解析",
+        step1: "1. 測測 BMI & 單餐蛋白",
+        step2: "2. 90秒我的餐盤",
+        step3: "3. 挑戰結果 & 解析",
         heroTag: "🌱 互動式植物蛋白營養小遊戲",
-        heroTitle: "蛋白補一補 · 每天吃對好蛋白！",
-        heroDesc: "跟著淘米 Tommy 與小豆弟一起算算每日蛋白質目標，挑戰 1 分鐘配出滿分餐盤！",
-        heroSpeech: "嗨！我是淘米和小豆弟，先點下面測測你需要多少蛋白質吧！💪",
-        openBmiBtn: "點我展開：計算 BMI ＆ 每日蛋白質需求",
+        heroTitle: "蛋白補一補 · 每餐吃對好蛋白！",
+        heroDesc: "跟著淘米 Tommy 與小豆弟一起算算「一餐」需要多少蛋白質，挑戰 90 秒配出滿分餐盤！",
+        heroSpeech: "嗨！我是淘米和小豆弟，先點下面測測你「一餐」需要多少蛋白質吧！💪",
+        openBmiBtn: "📏 點我展開：計算 BMI ＆ 單餐蛋白質需求",
         heightLabel: "你的身高 (cm)",
         weightLabel: "你的體重 (kg)",
         quickPick: "快速代入體重：",
         bmiResultLabel: "你的 BMI 指數",
-        proteinNeedLabel: "你需要多少蛋白質 (體重 × 1)",
-        proteinSub: "每公斤體重 × 1g 蛋白質",
-        formulaNote: "💡 小知識：一般健康成人每日建議蛋白質為「體重(kg) × 1g」；若為全素飲食或有運動習慣，建議可提升至 1.1～1.2 倍喔！",
-        startGameBtn: "遊戲開始！挑戰我的餐盤",
+        proteinNeedLabel: "單餐建議蛋白質 (午/晚餐 3/8)",
+        proteinSub: "依三餐 2:3:3 分配計算",
+        formulaNote: "💡 小知識：成人每日建議蛋白質為「體重(kg) × 1g」，依三餐「早：午：晚 = 2：3：3」分配，午／晚餐每餐約佔 3/8 份量喔！",
+        startGameBtn: "遊戲開始！挑戰一餐餐盤 🚀",
         mnemonicSectionTitle: "我的餐盤六大口訣（跟著手勢與代表圖一起配餐！）",
         r1Title: "每天早晚一杯奶",
         r1Hint: "無糖豆漿／鮮奶 1 杯",
@@ -1580,8 +1580,8 @@ const ARTICLES_DATA = [
         r5Hint: "豆類優先約 1 個掌心",
         r6Title: "堅果種子一茶匙",
         r6Hint: "每餐堅果 1 茶匙＋喝水",
-        targetBadge: "今日目標：",
-        plateTitle: "🍽️ 我的餐盤 (點擊食物移除)",
+        targetBadge: "本餐目標：",
+        plateTitle: "🍽️ 我的這一餐 (點擊食物移除)",
         zoneDairy: "早晚一杯奶/豆奶",
         zoneFruit: "水果拳頭大",
         zoneVeggie: "菜比水果多一點",
@@ -1590,7 +1590,7 @@ const ARTICLES_DATA = [
         zoneExtra: "堅果一茶匙＆水",
         finishEarlyBtn: "配好了！看解析 ✓",
         clearBtn: "清空",
-        foodPickerTitle: "🎨 點選食材放入餐盤 (33種)",
+        foodPickerTitle: "🎨 點選食材放入這一餐 (33種)",
         plantMarkHint: "🌱 = 植物性食材",
         tabAll: "全部 (33)",
         tabPlantProtein: "🌱 植物蛋白",
@@ -1598,10 +1598,10 @@ const ARTICLES_DATA = [
         tabVf: "🥬 蔬菜水果",
         tabNuts: "🥜 堅果＆水",
         tabAnimal: "🥚 蛋奶肉",
-        yourNutritionTitle: "📊 你的營養即時分析",
-        proteinProgLabel: "蛋白質達成率",
+        yourNutritionTitle: "📊 本餐營養即時分析",
+        proteinProgLabel: "單餐蛋白質達成率",
         plantRatioLabel: "🌱 植物性蛋白佔比",
-        totalKcalLabel: "總熱量參考：",
+        totalKcalLabel: "本餐熱量參考：",
         checklistTitle: "六大口訣達成進度：",
         m1: "1. 每天早晚一杯奶",
         m2: "2. 每餐水果拳頭大",
@@ -1611,30 +1611,30 @@ const ARTICLES_DATA = [
         m6: "6. 堅果種子一茶匙",
         litTitle: "📚 營養文獻與科普文章閱讀",
         litSub: "點擊卡片閱讀重點",
-        analysisTitle: "🎉 恭喜完成挑戰！專屬份量解析",
-        portionConvertTitle: "🖐️ 換算成日常好懂的「植物蛋白份量」：",
+        analysisTitle: "🍽️ 本餐挑戰結果與份量解析",
+        portionConvertTitle: "🖐️ 換算成「單餐」好懂的植物蛋白份量：",
         playAgainBtn: "🔄 再玩一次",
         backHomeBtn: "🏠 回首頁"
       },
       en: {
         brandTitle: "Protein Boost",
         brandSub: "Veggie Planet",
-        step1: "1. BMI & Protein Goal",
-        step2: "2. 1-Min My Plate",
-        step3: "3. Congrats & Analysis",
+        step1: "1. BMI & Meal Goal",
+        step2: "2. 90-Sec My Plate",
+        step3: "3. Result & Analysis",
         heroTag: "🌱 Interactive Plant-Protein Nutrition Game",
-        heroTitle: "Protein Boost · Eat Smart Plant Protein!",
-        heroDesc: "Join Tommy & Little Bean to calculate your daily protein target and complete the 1-minute My Plate challenge!",
-        heroSpeech: "Hi! We're Tommy & Little Bean! Tap below to check your BMI & daily protein target! 💪",
-        openBmiBtn: "Click to Open: BMI & Daily Protein Calculator",
+        heroTitle: "Protein Boost · Smart Single-Meal Protein!",
+        heroDesc: "Join Tommy & Little Bean to calculate your single-meal protein goal and build a balanced plate in 90 seconds!",
+        heroSpeech: "Hi! We're Tommy & Little Bean! Tap below to check your single-meal protein target! 💪",
+        openBmiBtn: "📏 Click to Open: BMI & Meal Protein Calculator",
         heightLabel: "Your Height (cm)",
         weightLabel: "Your Weight (kg)",
         quickPick: "Quick Weight:",
         bmiResultLabel: "Your BMI",
-        proteinNeedLabel: "Daily Protein Needed (Weight × 1)",
-        proteinSub: "1g protein per kg body weight",
-        formulaNote: "💡 Tip: Healthy adults generally need Weight (kg) × 1g of protein daily (or 1.1–1.2g for active lifestyles).",
-        startGameBtn: "Start Game! Build My Plate",
+        proteinNeedLabel: "Single-Meal Protein (3/8 Daily)",
+        proteinSub: "Based on 2:3:3 meal ratio",
+        formulaNote: "💡 Tip: Daily protein need is Weight (kg) × 1g. Split across 3 meals (2:3:3), lunch or dinner accounts for 3/8 of your daily goal!",
+        startGameBtn: "Start Game! Build My Meal 🚀",
         mnemonicSectionTitle: "My Plate 6 Mnemonics (Follow the Hand Gestures & Icons!)",
         r1Title: "1 Cup Milk / Soy Milk",
         r1Hint: "Morning & night cup",
@@ -1648,8 +1648,8 @@ const ARTICLES_DATA = [
         r5Hint: "Beans & soy first",
         r6Title: "1 Tsp Nuts & Seeds",
         r6Hint: "Plus plenty of water",
-        targetBadge: "Daily Goal:",
-        plateTitle: "🍽️ My Plate (Tap item to remove)",
+        targetBadge: "Meal Goal:",
+        plateTitle: "🍽️ My Meal Plate (Tap item to remove)",
         zoneDairy: "Soy / Milk Cup",
         zoneFruit: "Fist-Sized Fruit",
         zoneVeggie: "More Veggies",
@@ -1658,7 +1658,7 @@ const ARTICLES_DATA = [
         zoneExtra: "1 Tsp Nuts & Water",
         finishEarlyBtn: "Done! View Analysis ✓",
         clearBtn: "Clear",
-        foodPickerTitle: "🎨 Tap Foods to Add (33 Items)",
+        foodPickerTitle: "🎨 Tap Foods for This Meal (33 Items)",
         plantMarkHint: "🌱 = Plant-Based",
         tabAll: "All (33)",
         tabPlantProtein: "🌱 Plant Protein",
@@ -1666,10 +1666,10 @@ const ARTICLES_DATA = [
         tabVf: "🥬 Veggies & Fruit",
         tabNuts: "🥜 Nuts & Water",
         tabAnimal: "🥚 Egg/Dairy/Meat",
-        yourNutritionTitle: "📊 Your Nutrition Live Stats",
-        proteinProgLabel: "Protein Goal Progress",
+        yourNutritionTitle: "📊 Single-Meal Live Nutrition",
+        proteinProgLabel: "Meal Protein Progress",
         plantRatioLabel: "🌱 Plant Protein Ratio",
-        totalKcalLabel: "Total Calories:",
+        totalKcalLabel: "Meal Calories:",
         checklistTitle: "My Plate 6 Rules Checklist:",
         m1: "1. 1 Cup Milk / Soy Milk",
         m2: "2. Fist-Sized Fruit",
@@ -1679,8 +1679,8 @@ const ARTICLES_DATA = [
         m6: "6. 1 Tsp Nuts & Seeds",
         litTitle: "📚 Nutrition Literature & Articles",
         litSub: "Click a card to read",
-        analysisTitle: "🎉 Well Done! Your Portion Analysis",
-        portionConvertTitle: "🖐️ Daily Plant-Protein Portion Equivalents:",
+        analysisTitle: "🍽️ Single-Meal Result & Portion Guide",
+        portionConvertTitle: "🖐️ Easy Single-Meal Plant-Protein Portions:",
         playAgainBtn: "🔄 Play Again",
         backHomeBtn: "🏠 Back to Home"
       }
@@ -1692,10 +1692,10 @@ const ARTICLES_DATA = [
     let currentLang = "zh";
     let userWeight = 55;
     let userHeight = 165;
-    let targetProtein = 55;
+    let targetProtein = 21;
     let selectedFoods = [];
     let currentFilter = "all";
-    let timerSeconds = 60;
+    let timerSeconds = 90;
     let timerInterval = null;
 
     function toggleLanguage() {
@@ -1733,25 +1733,31 @@ const ARTICLES_DATA = [
       const w = parseFloat(document.getElementById("weightInput").value) || 55;
       userHeight = Math.max(100, Math.min(230, h));
       userWeight = Math.max(25, Math.min(200, w));
-      targetProtein = Math.round(userWeight * 1);
+
+      const dailyProtein = Math.round(userWeight * 1);
+      // 依三餐 早:午:晚 = 2:3:3 分配，午/晚餐單餐佔 3/8
+      targetProtein = Math.round(dailyProtein * (3 / 8));
 
       const bmi = userWeight / Math.pow(userHeight / 100, 2);
       document.getElementById("bmiValue").textContent = bmi.toFixed(1);
 
+      const subEl = document.querySelector('[data-i18n="proteinSub"]');
       let statusText = "";
       if (currentLang === "zh") {
         if (bmi < 18.5) statusText = "體重過輕 (需多補充優質蛋白)";
         else if (bmi < 24) statusText = "健康體位 (標準範圍)";
         else if (bmi < 27) statusText = "體重過重 (建議高纖植物蛋白)";
         else statusText = "輕度以上肥胖 (推薦低脂豆類)";
-        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / 天`;
+        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / 餐`;
+        if (subEl) subEl.textContent = `每日總需 ${dailyProtein}g（依三餐 2:3:3 分配）`;
         document.getElementById("gameTargetLabel").textContent = `${targetProtein}g 蛋白質`;
       } else {
         if (bmi < 18.5) statusText = "Underweight (Boost Protein)";
         else if (bmi < 24) statusText = "Healthy Weight (Normal)";
         else if (bmi < 27) statusText = "Overweight (Try High-Fiber Soy)";
         else statusText = "Obese Range (Low-Fat Plant Protein)";
-        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / day`;
+        document.getElementById("proteinTargetText").textContent = `${targetProtein} g / meal`;
+        if (subEl) subEl.textContent = `Daily total: ${dailyProtein}g (2:3:3 split)`;
         document.getElementById("gameTargetLabel").textContent = `${targetProtein}g Protein`;
       }
       document.getElementById("bmiStatus").textContent = statusText;
@@ -1790,10 +1796,10 @@ const ARTICLES_DATA = [
 
     function startCountdown() {
       if (timerInterval) clearInterval(timerInterval);
-      timerSeconds = 60;
+      timerSeconds = 90;
       const timerEl = document.getElementById("timerDisplay");
       timerEl.classList.remove("urgent");
-      timerEl.textContent = "01:00";
+      timerEl.textContent = "01:30";
 
       timerInterval = setInterval(() => {
         timerSeconds--;
@@ -1953,10 +1959,8 @@ const ARTICLES_DATA = [
       totalProtein = Math.round(totalProtein * 10) / 10;
       plantProtein = Math.round(plantProtein * 10) / 10;
       const plantPct = totalProtein > 0 ? Math.round((plantProtein / totalProtein) * 100) : 0;
-
-      const tofuPalms = (targetProtein * 0.5 / 14).toFixed(1);
-      const soyCups = 2;
-      const tempehServings = Math.max(1, Math.round((targetProtein - 14) / 10));
+      const dailyProtein = Math.round(userWeight * 1);
+      const diff = Math.max(0, Math.round((targetProtein - totalProtein) * 10) / 10);
 
       const headlineEl = document.getElementById("resultHeadline");
       const sublineEl = document.getElementById("resultSubline");
@@ -1964,77 +1968,95 @@ const ARTICLES_DATA = [
       const adviceEl = document.getElementById("personalizedAdvice");
 
       if (currentLang === "zh") {
-        headlineEl.textContent = totalProtein >= targetProtein
-          ? `🎉 恭喜完成挑戰！你配出了 ${totalProtein}g 蛋白質（目標 ${targetProtein}g）`
-          : `🎉 恭喜完成挑戰！目前配出 ${totalProtein}g（距離目標 ${targetProtein}g 還差 ${Math.max(0, Math.round((targetProtein - totalProtein)*10)/10)}g）`;
-        sublineEl.textContent = `淘米給你一個大大的讚！你的植物性蛋白佔比為 ${plantPct}%，看看每天怎麼輕鬆吃夠：`;
+        if (totalProtein === 0) {
+          headlineEl.textContent = `⏰ 時間到囉！餐盤還是空的呢，沒關係～`;
+          sublineEl.textContent = `別擔心！點「再玩一次」，試著幫淘米夾入豆漿、板豆腐或毛豆，體驗一餐怎麼輕鬆配出 ${targetProtein}g 植物蛋白！`;
+        } else if (totalProtein < targetProtein) {
+          headlineEl.textContent = `💪 差一點點就達標囉，沒關係！這餐配出 ${totalProtein}g（單餐目標 ${targetProtein}g）`;
+          sublineEl.textContent = `很棒的開始！還差 ${diff}g 就能達標（植物性蛋白佔比 ${plantPct}%），下一餐只要再多加 1 份豆類或 1 杯豆漿就剛剛好！`;
+        } else {
+          headlineEl.textContent = `🎉 太棒了！成功達標！這餐配出 ${totalProtein}g 蛋白質（單餐目標 ${targetProtein}g）`;
+          sublineEl.textContent = `淘米給你一個大大的讚！本餐植物性蛋白佔比為 ${plantPct}%，你已經掌握一餐吃夠好蛋白的秘訣了！`;
+        }
 
         boxesEl.innerHTML = `
           <div class="portion-box">
             <img src="./images/soymilk.png" alt="Soy Milk" />
-            <div class="num">早晚各 1 杯</div>
-            <div class="desc">無糖豆漿 (約 14g 蛋白)</div>
+            <div class="num">搭配 1 杯</div>
+            <div class="desc">無糖豆漿 (約 7g 蛋白)</div>
           </div>
           <div class="portion-box">
             <img src="./images/tofu.png" alt="Tofu" />
-            <div class="num">約 ${tofuPalms} 掌心</div>
-            <div class="desc">板豆腐／毛豆仁</div>
+            <div class="num">約 1 掌心</div>
+            <div class="desc">板豆腐／毛豆 (約 7~10g)</div>
           </div>
           <div class="portion-box">
-            <img src="./images/tempeh.png" alt="Tempeh" />
-            <div class="num">或 ${tempehServings} 份天貝</div>
-            <div class="desc">高纖發酵植物蛋白</div>
+            <img src="./images/rice_multigrain.png" alt="Multigrain Rice" />
+            <div class="num">1 碗五穀飯</div>
+            <div class="desc">全穀雜糧＋堅果 (約 8~10g)</div>
           </div>
         `;
 
-        let tipsHtml = `<strong>🌱 淘米＆小豆弟的營養解析：</strong><br/>`;
+        let tipsHtml = `<strong>🌱 淘米＆小豆弟的單餐營養解析：</strong><br/>`;
         if (totalProtein === 0) {
-          tipsHtml += `你剛剛還沒把食物放進餐盤喔！建議每天早晚各 1 杯無糖豆漿（14g），午晚餐各搭配 1 掌心板豆腐或天貝（約 30g），再加上毛豆與全穀雜糧，就能輕鬆達到 <strong>${targetProtein}g</strong> 目標！`;
+          tipsHtml += `你剛剛還沒把食物放進餐盤喔，沒關係！以你每日總需 <strong>${dailyProtein}g</strong> 蛋白質、三餐 <strong>2:3:3</strong> 分配來看，午／晚餐每餐只要有「1 杯無糖豆漿（7g）＋ 1 掌心板豆腐或天貝（7~10g）＋ 1 碗五穀雜糧飯（8g）」，就能輕鬆達到單餐 <strong>${targetProtein}g</strong> 目標！`;
+        } else if (totalProtein < targetProtein) {
+          tipsHtml += `這餐已經配出 <strong>${totalProtein}g</strong> 蛋白質，距離單餐目標 <strong>${targetProtein}g</strong> 只差 <strong>${diff}g</strong>，沒關係！下次只要在餐盤裡多加「1 塊板豆腐（7g）」或「1 杯無糖豆漿（7g）」，就能完美達標囉！`;
         } else if (animalProtein > 0 && plantPct < 70) {
-          tipsHtml += `你選了部分動物性蛋白（${animalProtein}g），這在日常飲食很常見！不過你知道嗎？<strong>豆類與蛋肉不一樣</strong>：如果把其中一份肉類換成「板豆腐＋無糖豆漿」，蛋白質一樣充足，卻能減少飽和脂肪與膽固醇，還能多攝取膳食纖維與大豆異黃酮！`;
+          tipsHtml += `這餐蛋白質充足（<strong>${totalProtein}g</strong>），其中包含了動物性蛋白（${animalProtein}g）。你知道嗎？<strong>豆類與蛋肉不一樣</strong>：如果把其中一份肉類換成「板豆腐＋無糖豆漿」，一樣能輕鬆達成單餐 <strong>${targetProtein}g</strong>，還能零膽固醇、多攝取膳食纖維！`;
         } else {
-          tipsHtml += `太厲害了！你的餐盤以植物性蛋白為主角（佔比 <strong>${plantPct}%</strong>），零膽固醇又富含膳食纖維與色胺酸，有助於維持腸道健康與好心情！`;
+          tipsHtml += `太厲害了！這餐不僅順利達成單餐 <strong>${targetProtein}g</strong> 目標，而且以植物性蛋白為主角（佔比 <strong>${plantPct}%</strong>），零膽固醇又富含膳食纖維與色胺酸，有助於維持腸道健康與好心情！`;
         }
 
         if (hasGrainOrBean) {
-          tipsHtml += `<br/><br/>✨ <strong>胺基酸互補加分：</strong>你同時選了豆類與五穀雜糧／鷹嘴豆／紅豆，成功達成「胺基酸互補」，讓植物蛋白吸收率大幅提升！`;
+          tipsHtml += `<br/><br/>✨ <strong>胺基酸互補加分：</strong>你這一餐同時選了豆類與五穀雜糧／鷹嘴豆／紅豆，成功達成「胺基酸互補」，讓植物蛋白吸收率大幅提升！`;
         } else {
-          tipsHtml += `<br/><br/>💡 <strong>吃好蛋白小撇步：</strong>下次記得搭配「五穀雜糧飯、鷹嘴豆、紅豆或全麥吐司」，讓豆類的離胺酸與穀類的甲硫胺酸互補，營養更完整！`;
+          tipsHtml += `<br/><br/>💡 <strong>吃好蛋白小撇步：</strong>下一餐記得搭配「五穀雜糧飯、鷹嘴豆、紅豆或全麥吐司」，讓豆類的離胺酸與穀類的甲硫胺酸互補，營養更完整！`;
         }
         adviceEl.innerHTML = tipsHtml;
       } else {
-        headlineEl.textContent = totalProtein >= targetProtein
-          ? `🎉 Well Done! You built ${totalProtein}g protein (Goal: ${targetProtein}g)`
-          : `🎉 Well Done! You built ${totalProtein}g (${Math.max(0, Math.round((targetProtein - totalProtein)*10)/10)}g away from ${targetProtein}g)`;
-        sublineEl.textContent = `Tommy gives you two thumbs up! Your plant protein ratio is ${plantPct}% — here is your daily portion guide:`;
+        if (totalProtein === 0) {
+          headlineEl.textContent = `⏰ Time's up! Your plate is still empty — no worries!`;
+          sublineEl.textContent = `Tap "Play Again" and try adding soy milk, firm tofu, or edamame to reach your ${targetProtein}g single-meal protein goal!`;
+        } else if (totalProtein < targetProtein) {
+          headlineEl.textContent = `💪 Almost there, no worries! You built ${totalProtein}g (Meal Goal: ${targetProtein}g)`;
+          sublineEl.textContent = `Great start! Just ${diff}g more to hit your meal goal (${plantPct}% plant protein). Adding 1 serving of tofu or soy milk will do the trick!`;
+        } else {
+          headlineEl.textContent = `🎉 Awesome! Goal Achieved! You built ${totalProtein}g protein (Meal Goal: ${targetProtein}g)`;
+          sublineEl.textContent = `Tommy gives you two thumbs up! Your meal has ${plantPct}% plant-based protein—you've mastered smart single-meal nutrition!`;
+        }
 
         boxesEl.innerHTML = `
           <div class="portion-box">
             <img src="./images/soymilk.png" alt="Soy Milk" />
-            <div class="num">${soyCups} Cups / Day</div>
-            <div class="desc">Unsweetened Soy Milk (~14g)</div>
+            <div class="num">1 Cup</div>
+            <div class="desc">Unsweetened Soy Milk (~7g)</div>
           </div>
           <div class="portion-box">
             <img src="./images/tofu.png" alt="Tofu" />
-            <div class="num">~${tofuPalms} Palms</div>
-            <div class="desc">Firm Tofu / Edamame</div>
+            <div class="num">1 Palm</div>
+            <div class="desc">Firm Tofu / Edamame (~7–10g)</div>
           </div>
           <div class="portion-box">
-            <img src="./images/tempeh.png" alt="Tempeh" />
-            <div class="num">Or ${tempehServings} Servings</div>
-            <div class="desc">Fermented Tempeh</div>
+            <img src="./images/rice_multigrain.png" alt="Multigrain Rice" />
+            <div class="num">1 Bowl Grains</div>
+            <div class="desc">Multigrain Rice + Nuts (~8–10g)</div>
           </div>
         `;
 
-        let tipsHtml = `<strong>🌱 Tommy & Little Bean's Nutrition Insights:</strong><br/>`;
-        if (animalProtein > 0 && plantPct < 70) {
-          tipsHtml += `You included ${animalProtein}g of animal protein. Did you know? <strong>Beans differ from eggs & meat</strong>: swapping one meat portion for firm tofu + soy milk delivers equal protein with zero cholesterol and rich dietary fiber!`;
+        let tipsHtml = `<strong>🌱 Tommy & Little Bean's Single-Meal Insights:</strong><br/>`;
+        if (totalProtein === 0) {
+          tipsHtml += `No worries! Based on your daily need of <strong>${dailyProtein}g</strong> split <strong>2:3:3</strong> across three meals, a single lunch/dinner with 1 cup soy milk (7g) + 1 palm tofu/tempeh (7–10g) + 1 bowl multigrain rice (8g) easily hits your <strong>${targetProtein}g</strong> meal goal!`;
+        } else if (totalProtein < targetProtein) {
+          tipsHtml += `You built <strong>${totalProtein}g</strong> this meal—only <strong>${diff}g</strong> away from your <strong>${targetProtein}g</strong> meal goal, no worries! Simply add 1 piece of firm tofu (7g) or 1 cup of soy milk (7g) next time to hit 100%!`;
+        } else if (animalProtein > 0 && plantPct < 70) {
+          tipsHtml += `You hit your <strong>${targetProtein}g</strong> meal goal with ${animalProtein}g of animal protein. Did you know? Swapping one meat portion for firm tofu + soy milk delivers equal protein with zero cholesterol and rich fiber!`;
         } else {
-          tipsHtml += `Awesome job! Your plate shines with <strong>${plantPct}% plant-based protein</strong>—cholesterol-free, fiber-rich, and packed with tryptophan to support a positive mood!`;
+          tipsHtml += `Fantastic job! You achieved your <strong>${targetProtein}g</strong> single-meal goal with <strong>${plantPct}% plant-based protein</strong>—cholesterol-free, fiber-rich, and great for gut health!`;
         }
         tipsHtml += hasGrainOrBean
           ? `<br/><br/>✨ <strong>Amino Acid Bonus:</strong> Pairing legumes with whole grains/chickpeas/red beans unlocks complete amino acid complementation!`
-          : `<br/><br/>💡 <strong>Pro Tip:</strong> Pair soy foods with multigrain rice, chickpeas, red beans, or whole-wheat toast to achieve complete amino acid complementation!`;
+          : `<br/><br/>💡 <strong>Pro Tip:</strong> Pair soy foods with multigrain rice, chickpeas, red beans, or whole-wheat toast for complete amino acid complementation!`;
         adviceEl.innerHTML = tipsHtml;
       }
     }
@@ -2071,8 +2093,6 @@ const ARTICLES_DATA = [
       document.getElementById("articleModal").classList.remove("open");
     }
 
-    // Initialize on load
-    recalcMetrics();
-    renderFoodCards();
-    renderArticles();
+    // Initialize on load (載入時自動套用單餐文字與初始數值)
+    applyLanguage();
   </script>
